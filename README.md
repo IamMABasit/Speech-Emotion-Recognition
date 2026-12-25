@@ -217,7 +217,7 @@ These are commonly used approaches in speech emotion recognition. Refer to the n
 
 ### 4. Deep Learning Model
 
-The project investigates speech emotion classification using a **five-layer Convolutional Neural Network (CNN)**.
+The project compares three models on the same features: a small 1D CNN (4 convolutional layers), a longer 1D CNN (5 convolutional layers with a deeper dense stack) and a 3-layer LSTM.
 
 CNNs are suitable for learning patterns from structured representations of audio signals.
 
@@ -294,6 +294,7 @@ Evaluation should also consider class imbalance, differences between datasets, a
 Speech-Emotion-Recognition/
 │
 ├── README.md
+├── requirements.txt
 │
 └── Speech Emotion Recognition.ipynb
 ```
@@ -357,16 +358,22 @@ source venv/bin/activate
 ### 4. Install Dependencies
 
 ```bash
-pip install numpy pandas librosa scikit-learn tensorflow keras matplotlib seaborn jupyter
+pip install -r requirements.txt
 ```
-
-Depending on the notebook implementation, additional dependencies may be required.
 
 ### 5. Download the Datasets
 
-Download the required emotional speech datasets from their official sources.
+Download the required emotional speech datasets from their official sources and put them in one folder like this:
 
-Update the dataset paths inside the notebook to match your local directory structure.
+```text
+DATA_DIR/
+├── RAVDESS/audio_speech_actors_01-24/Actor_01 ... Actor_24
+├── CREMA-D/AudioWAV/
+├── TESS Toronto emotional speech set data/TESS Toronto emotional speech set data/
+└── SAVEE/ALL/
+```
+
+By default `DATA_DIR` is the folder the notebook runs from. Change `DATA_DIR` in the second code cell if your datasets are elsewhere. The cell prints `OK` or `MISSING` for each dataset.
 
 ### 6. Launch Jupyter Notebook
 
@@ -390,9 +397,23 @@ The project implements and evaluates a CNN-based approach to speech emotion reco
 
 The experimental workflow focuses on understanding the effectiveness of deep learning for identifying emotional patterns in audio recordings.
 
-**Model performance results and evaluation outputs are available in the project notebook.**
+### Evaluation setup
 
-Exact accuracy values and other numerical results should be taken from the notebook's recorded evaluation outputs.
+- **Speaker-independent split:** about 70% of speakers are used for training, 15% for validation and 15% for testing. No speaker appears in more than one set.
+- **Augmentation for training only:** the noisy and stretched/pitch-shifted copies are used only in training. Validation and test use the original recordings.
+- **Separate validation set** for early stopping and the learning-rate schedule. The test set is used once, at the end.
+
+### Earlier results (before the speaker split)
+
+The first version of the notebook split the data at random *after* augmentation. Copies of the same clip and the same speakers ended up in both train and test, so these numbers are optimistic:
+
+| Model | Train accuracy | Test accuracy |
+|-------|----------------|---------------|
+| Small 1D CNN (4 conv layers) | 88% | 60.7% |
+| Long 1D CNN (5 conv layers + dense stack) | 71% | 61.0% |
+| 3-layer LSTM | 49% | 49.2% |
+
+Re-run the notebook to get the speaker-independent results. They are expected to be lower, but they show how the model does on voices it has never heard.
 
 ---
 

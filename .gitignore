@@ -1,0 +1,5 @@
+emotion_dataset_path.csv
+Features_Database_Extended.csv
+saved_models/
+.ipynb_checkpoints/
+__pycache__/

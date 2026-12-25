@@ -1,0 +1,10 @@
+numpy
+pandas
+librosa>=0.10
+soundfile
+scikit-learn
+tensorflow>=2.16
+keras>=3
+matplotlib
+seaborn
+jupyter
