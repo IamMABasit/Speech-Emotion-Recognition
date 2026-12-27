@@ -403,6 +403,15 @@ The experimental workflow focuses on understanding the effectiveness of deep lea
 - **Augmentation for training only:** the noisy and stretched/pitch-shifted copies are used only in training. Validation and test use the original recordings.
 - **Separate validation set** for early stopping and the learning-rate schedule. The test set is used once, at the end.
 
+### Data cleaning and features
+
+- Each clip is trimmed of silence, cut to at most 3 seconds and peak-normalised, so recording volume doesn't reveal the dataset.
+- Two known bad CREMA-D files are dropped (`1076_MTI_SAD_XX`, `1064_IEO_DIS_MD`).
+- "calm" (RAVDESS only) is merged into "neutral" by default (`MERGE_CALM_INTO_NEUTRAL`), giving 7 classes. Class weights balance the smaller classes.
+- 235 features per clip: ZCR, RMS, spectral centroid/bandwidth/rolloff, pitch (F0), 20 MFCCs and their deltas, 64-band log-mel (dB), each as mean and standard deviation over time, plus 12 chroma means.
+- Augmentation (training only) uses random noise, random time-stretch (0.85-1.15) and random pitch shift (-2 to +2 semitones).
+- Four models are compared: a dense network, a small and a long 1D CNN, and an LSTM. Accuracy is also reported per dataset.
+
 ### Earlier results (before the speaker split)
 
 The first version of the notebook split the data at random *after* augmentation. Copies of the same clip and the same speakers ended up in both train and test, so these numbers are optimistic:
